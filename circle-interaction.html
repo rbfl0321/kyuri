@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>People × Design — 김규리</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: #000;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+    }
+
+    main {
+      min-height: 100svh;
+      display: grid;
+      place-content: center;
+      padding: 32px 20px;
+    }
+
+    .art {
+      width: min(760px, 94vw);
+      margin: auto;
+      touch-action: pan-y;
+      /* animation: circleEntrance 2s
+        cubic-bezier(0.22, 1, 0.36, 1) both; */
+        animation: circleEntrance 3s infinite alternate;
+    }
+
+    /* 아래에서 천천히 등장 */
+    @keyframes circleEntrance {
+      0% {
+        /* opacity: 1; */
+        transform: translateY(10px);
+      }
+
+      70% {
+        /* opacity: 1; */
+        /* transform: translateY(-10px); */
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(-20px);
+      }
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    circle {
+      fill: none;
+      stroke-width: 2.5;
+    }
+
+    text {
+      fill: #2a2a2a;
+      text-anchor: middle;
+      dominant-baseline: middle;
+      pointer-events: none;
+    }
+
+    /* 원 안의 메인 단어 */
+    .main-word {
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* 추가 키워드 */
+    .sub-word {
+      fill: #2a2a2a;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 2px;
+    }
+
+    /* 겹치는 영역의 단어 */
+    .impact {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+    }
+
+   
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(18px, 3.3vw, 27px);
+      font-weight: 500;
+      letter-spacing: -0.7px;
+    }
+
+    h1 strong {
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: #171717;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 24px 10px;
+      }
+
+      .art {
+        width: 96vw;
+      }
+
+     
+      .sub-word {
+        font-size: 15px;
+        letter-spacing: 1px;
+      }
+
+      .impact {
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .art {
+        animation: none;
+      }
+    }
+.art .main-word,
+.art .sub-word,
+.art .impact
+ {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+}
+
+.art .impact {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="art" id="art">
+      <svg
+        viewBox="0 0 720 560"
+        role="img"
+        aria-labelledby="graphic-title graphic-desc"
+      >
+        <title id="graphic-title">
+          사람과 디자인이 만나 만드는 긍정적인 영향
+        </title>
+
+        <desc id="graphic-desc">
+          큰 원에는 CREATIVITY,DETAIL, INSIGHT가,
+          작은 원에는 CURIOSITY, IDEAS, EMPATHY이 표시됩니다.
+          두 원이 겹치는 곳에는 Good Design가 표시됩니다.
+        </desc>
+
+        <defs>
+          <!-- 큰 원: 흰색 → 노랑 -->
+          <linearGradient
+            id="largeGradient"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="30%"
+          >
+            <stop offset="0%" stop-color="#fff"/>
+            <stop offset="50%" stop-color="#e9e9bc"/>
+            <stop offset="100%" stop-color="#e9e9bc"/>
+          </linearGradient>
+
+          <!-- 작은 원: 노랑 → 흰색 -->
+          <linearGradient
+            id="smallGradient"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="30%"
+          >
+            <stop offset="0%" stop-color="#e9e9bc"/>
+            <stop offset="50%" stop-color="#e9e9bc"/>
+            <stop offset="100%" stop-color="#fff"/>
+          </linearGradient>
+
+          <clipPath id="clip">
+            <circle
+              id="clipCircle"
+              cx="285"
+              cy="275"
+              r="215"
+            />
+          </clipPath>
+        </defs>
+
+        <!-- 겹치는 부분의 연노랑 배경 -->
+        <circle
+          id="overlap"
+          cx="509"
+          cy="275"
+          r="140"
+          clip-path="url(#clip)"
+          style="fill: #e9e9bc; stroke: none;"
+        />
+
+        <!-- 큰 원 -->
+        <circle
+          id="large"
+          cx="285"
+          cy="275"
+          r="215"
+          stroke="url(#largeGradient)"
+        />
+
+        <!-- 작은 원 -->
+        <circle
+          id="small"
+          cx="509"
+          cy="275"
+          r="140"
+          stroke="url(#smallGradient)"
+        />
+
+        <!-- 큰 원의 글자: 이곳에서 문구 수정 -->
+        <g id="peopleWords">
+          <text class="sub-word" x="245" y="223">
+            DETAIL
+          </text>
+
+          <text class="main-word" x="245" y="275">
+            CREATIVITY
+          </text>
+
+          <text class="sub-word" x="245" y="327">
+            INSIGHT
+          </text>
+        </g>
+
+        <!-- 작은 원의 글자: 이곳에서 문구 수정 -->
+        <g id="designWords">
+          <text class="sub-word" x="550" y="233">
+            IDEAS
+          </text>
+
+          <text class="main-word" x="550" y="275">
+            CURIOSITY
+          </text>
+
+          <text class="sub-word" x="550" y="317">
+            EMPATHY
+          </text>
+        </g>
+
+        <!-- 겹치는 부분 -->
+       <text id="impact" class="impact" x="434" y="275">
+  <tspan x="434" dy="-13">Good</tspan>
+  <tspan x="434" dy="26">Design</tspan>
+</text>
+      </svg>
+    </div>  
+  </main>
+
+  <!-- <script>
+    const art = document.getElementById("art");
+
+    const el = Object.fromEntries(
+      [
+        "large",
+        "small",
+        "clipCircle",
+        "overlap",
+        "peopleWords",
+        "designWords",
+        "impact"
+      ].map((id) => [id, document.getElementById(id)])
+    );
+
+    const reduced = matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let paused = reduced.matches;
+    let targetX = 0;
+    let targetY = 0;
+    let mouseX = 0;
+    let mouseY = 0;
+    let time = 0;
+    let last = 0;
+    let frame = 0;
+
+    // 원 또는 글자의 위치 변경
+    function position(node, x, y, isText = false) {
+      node.setAttribute(isText ? "x" : "cx", x);
+      node.setAttribute(isText ? "y" : "cy", y);
+    }
+
+    function draw(t) {
+      frame = 0;
+
+      if (paused || document.hidden) return;
+
+      const dt = last ? Math.min(t - last, 40) : 16;
+
+      last = t;
+      time += dt / 1000;
+
+      const ease = 1 - Math.exp(-dt / 170);
+
+      mouseX += (targetX - mouseX) * ease;
+      mouseY += (targetY - mouseY) * ease;
+
+    // 큰 원
+const ax =
+  285 + Math.sin(time * 0.4) * 4 + mouseX * 5;
+
+const ay =
+  275 + Math.sin(time * 0.45) * 6 + mouseY * 4;
+
+// 작은 원
+const bx =
+  509 + Math.sin(time * 0.4 + 1.6) * 6 + mouseX * 10;
+
+const by =
+  275 + Math.sin(time * 0.48 + 1.2) * 7 + mouseY * 8;
+
+      position(el.large, ax, ay);
+      position(el.clipCircle, ax, ay);
+      position(el.small, bx, by);
+      position(el.overlap, bx, by);
+
+      // 각 원 안의 글자들을 함께 이동
+      el.peopleWords.setAttribute(
+        "transform",
+        `translate(${ax - 285} ${ay - 275})`
+      );
+
+      el.designWords.setAttribute(
+        "transform",
+        `translate(${bx - 509} ${by - 275})`
+      );
+
+      
+      // 겹치는 부분의 글자
+const impactX = (ax + 215 + bx - 140) / 2;
+const impactY = (ay + by) / 2;
+
+position(el.impact, impactX, impactY, true);
+
+el.impact.querySelectorAll("tspan").forEach((line) => {
+  line.setAttribute("x", impactX);
+});
+
+      frame = requestAnimationFrame(draw);
+    }
+
+    function start() {
+      last = 0;
+
+      if (!frame && !paused && !document.hidden) {
+        frame = requestAnimationFrame(draw);
+      }
+    }
+
+    function stop() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+
+    // 마우스·터치 위치에 반응
+    art.addEventListener("pointermove", (e) => {
+      const rect = art.getBoundingClientRect();
+
+      targetX = Math.max(
+        -1,
+        Math.min(
+          1,
+          ((e.clientX - rect.left) / rect.width) * 2 - 1
+        )
+      );
+
+      targetY = Math.max(
+        -1,
+        Math.min(
+          1,
+          ((e.clientY - rect.top) / rect.height) * 2 - 1
+        )
+      );
+    });
+
+    function reset() {
+      targetX = 0;
+      targetY = 0;
+    }
+
+    art.addEventListener("pointerleave", reset);
+
+    art.addEventListener("pointerup", (e) => {
+      if (e.pointerType !== "mouse") reset();
+    });
+
+    art.addEventListener("pointercancel", reset);
+
+    // 다른 탭에서는 애니메이션 정지
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stop();
+      } else {
+        start();
+      }
+    });
+
+    // 시스템의 모션 줄이기 설정 반영
+    reduced.addEventListener("change", (e) => {
+      paused = e.matches;
+
+      if (paused) {
+        stop();
+      } else {
+        start();
+      }
+    });
+
+    start();
+  </script> -->
+</body>
+</html>
